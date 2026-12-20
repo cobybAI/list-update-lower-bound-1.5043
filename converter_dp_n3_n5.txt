@@ -1,0 +1,9 @@
+n=3 m=1 v=1:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=3 m=2 v=2:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=3 m=3 v=3:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=4 m=1 v=4:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=4 m=2 v=8:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=4 m=3 v=12:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=5 m=1 v=10:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4, 5));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=5 m=2 v=20:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4, 5));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=5 m=3 v=30:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4, 5));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0

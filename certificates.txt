@@ -1,0 +1,32 @@
+== D5_gemini.json | Gemini (Dec 2026)
+[16-leaf depth-5 certificate D5] leaves=16 W=164 sum w*OFF=1216 M=min_D sum w(ON+I)=1835  M/SO=1.509046
+   v=30: c = 9215/6136 = 1.5017926988   excess over 3/2 = 1.793e-03
+   v=20: c = 6755/4496 = 1.5024466192   excess over 3/2 = 2.447e-03
+   v=10: c = 4295/2856 = 1.5038515406   excess over 3/2 = 3.852e-03
+   v= 0: c = 1835/1216 = 1.5090460526   excess over 3/2 = 9.046e-03
+== D8_gemini.json | Gemini (Dec 2026)
+[46-leaf depth-8 certificate D8] leaves=46 W=362479 sum w*OFF=2750312 M=min_D sum w(ON+I)=4153318  M/SO=1.510126
+   v=30: c = 20464873/13624682 = 1.5020440844   excess over 3/2 = 2.044e-03
+   v=20: c = 3756922/2499973 = 1.5027850301   excess over 3/2 = 2.785e-03
+   v=10: c = 9590503/6375102 = 1.5043685576   excess over 3/2 = 4.369e-03
+   v= 0: c = 2076659/1375156 = 1.5101261239   excess over 3/2 = 1.013e-02
+== R45_claude.json | Claude (Dec 2026): LP re-weighting on the prefix tree of Gemini's D8
+[45-leaf certificate R (main result with v=10)] leaves=45 W=10000001 sum w*OFF=75299961 M=min_D sum w(ON+I)=113718597  M/SO=1.510208
+   v=30: c = 187906214/125099997 = 1.5020481096   excess over 3/2 = 2.048e-03
+   v=20: c = 413718627/275299981 = 1.5027920652   excess over 3/2 = 2.792e-03
+   v=10: c = 263718612/175299971 = 1.5043848011   excess over 3/2 = 4.385e-03
+   v= 0: c = 37906199/25099987 = 1.5102079137   excess over 3/2 = 1.021e-02
+published OFF values that differ from exact offline minima: []
+== baseline_AGvS2001_table3.json | Ambuhl, Gartner, von Stengel, TCS 268(1) 2001, Table 3
+[published baseline, value 3/2+1/1184] leaves=8 W=10433280 sum w*OFF=73032960 M=min_D sum w(ON+I)=109875480  M/SO=1.504464
+   v=30: c = 1777/1184 = 1.5008445946   excess over 3/2 = 8.446e-04
+   v=20: c = 1297/864 = 1.5011574074   excess over 3/2 = 1.157e-03
+   v=10: c = 817/544 = 1.5018382353   excess over 3/2 = 1.838e-03
+   v= 0: c = 337/224 = 1.5044642857   excess over 3/2 = 4.464e-03
+published OFF values that differ from exact offline minima: []
+== baseline_Ambuhl2002_table2_3.json | Ambuhl, Diss. ETH 14529 (2002), Table 2.3 (math glyphs decoded from the PDF by the auditor)
+[published baseline, value 3/2+1/864] leaves=9 W=17928960 sum w*OFF=125502720 M=min_D sum w(ON+I)=188814360  M/SO=1.504464
+   v=30: c = 1777/1184 = 1.5008445946   excess over 3/2 = 8.446e-04
+   v=20: c = 1297/864 = 1.5011574074   excess over 3/2 = 1.157e-03
+   v=10: c = 817/544 = 1.5018382353   excess over 3/2 = 1.838e-03
+   v= 0: c = 337/224 = 1.5044642857   excess over 3/2 = 4.464e-03

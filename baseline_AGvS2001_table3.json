@@ -1,0 +1,140 @@
+{
+ "source": "Ambuhl, Gartner, von Stengel, TCS 268(1) 2001, Table 3",
+ "description": "published baseline, value 3/2+1/1184",
+ "probability_denominator": 1184,
+ "objective": "expected ratio E[(ON+I+1.5v)/(OFF+v)]",
+ "v": 30,
+ "leaves": [
+  {
+   "sequence": [
+    4
+   ],
+   "target": [
+    4,
+    1,
+    2,
+    3,
+    5
+   ],
+   "probability_numerator": 396,
+   "published_OFF": 3
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5
+   ],
+   "target": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "probability_numerator": 114,
+   "published_OFF": 8
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5
+   ],
+   "target": [
+    5,
+    2,
+    1,
+    3,
+    4
+   ],
+   "probability_numerator": 38,
+   "published_OFF": 8
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    3
+   ],
+   "target": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "probability_numerator": 40,
+   "published_OFF": 10
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    3
+   ],
+   "target": [
+    1,
+    3,
+    5,
+    2,
+    4
+   ],
+   "probability_numerator": 240,
+   "published_OFF": 10
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    3
+   ],
+   "target": [
+    2,
+    3,
+    4,
+    5,
+    1
+   ],
+   "probability_numerator": 200,
+   "published_OFF": 10
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    4
+   ],
+   "target": [
+    2,
+    4,
+    5,
+    1,
+    3
+   ],
+   "probability_numerator": 117,
+   "published_OFF": 9
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    4
+   ],
+   "target": [
+    4,
+    1,
+    5,
+    2,
+    3
+   ],
+   "probability_numerator": 39,
+   "published_OFF": 9
+  }
+ ]
+}

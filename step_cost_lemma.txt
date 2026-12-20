@@ -1,0 +1,3 @@
+3 triples 108 mismatches 0
+4 triples 2304 mismatches 0
+5 triples 72000 mismatches 0

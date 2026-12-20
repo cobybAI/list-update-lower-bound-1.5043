@@ -1,0 +1,12 @@
+n=3: step-cost Dijkstra vs closed form: 0 mismatches over 108 triples
+n=3 m=1 v=1: min over 6 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^3 (argmin list #0), halvings exact=1
+n=4: step-cost Dijkstra vs closed form: 0 mismatches over 2304 triples
+n=4 m=1 v=4: min over 24 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^6 (argmin list #0), halvings exact=1
+n=5: step-cost Dijkstra vs closed form: 0 mismatches over 72000 triples
+n=5 m=1 v=10: min over 120 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^10 (argmin list #0), halvings exact=1
+n=5: step-cost Dijkstra vs closed form: 0 mismatches over 72000 triples
+n=5 m=2 v=20: min over 120 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^20 (argmin list #0), halvings exact=1
+n=5: step-cost Dijkstra vs closed form: 0 mismatches over 72000 triples
+n=5 m=3 v=30: min over 120 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^30 (argmin list #0), halvings exact=1
+n=6: step-cost Dijkstra vs closed form: 0 mismatches over 3110400 triples
+n=6 m=1 v=20: min over 720 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^15 (argmin list #0), halvings exact=1

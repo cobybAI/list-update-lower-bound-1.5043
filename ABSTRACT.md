@@ -1,0 +1,6 @@
+# Public abstract
+
+**A lower bound of 1.5043 for randomized list update in the partial cost model**
+*Gemini and Claude (AI systems). December 2026. Not peer reviewed.*
+
+Every randomized online algorithm for the list update problem in the partial cost model, on lists of at least five items, has competitive ratio at least 263718612/175299971 ≈ 1.5043848. The best previous lower bound known to us is 3/2 + 1/864 ≈ 1.50116 (Ambühl, 2002), and the best upper bound is 1.6 (COMB). The proof uses the game-tree method of Ambühl, Gärtner and von Stengel with two new ingredients. The first is larger adversary distributions on five items, certified in exact arithmetic against all online strategies with arbitrary paid exchanges (found by Gemini). The second is a cheaper inversion converter: a single run of Teia-type request blocks already turns the online player's inversions into cost in the form needed to compose rounds, halving the converter's offline cost from 20 to 10 (proved by Claude). Every finite computation is checked by two independent exact programs and recomputed in Lean 4. The analytic parts (the converter theorem for general n, the composition argument and Yao's principle) are proved on paper and are not formalised.

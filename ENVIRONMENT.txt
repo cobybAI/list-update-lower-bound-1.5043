@@ -1,0 +1,18 @@
+Clean-room rebuild, Thu Dec 17 03:01:55 UTC 2026
+Linux vm 6.18.44-fc-v2771 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.13.18
+numpy 2.5.3 scipy 1.18.1 highspy ?
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)
+lean tarball sha256: af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9
+
+sha256 of certificates and Lean certificate file:
+8f9c10c48c9f22a6aa0c08603b9ce53980dc46e911b488965728ff97f68dee2d  certificates/D5_gemini.json
+6c7f0af3d70fcb791f071f9ce5e6d8390b6d38e7a5f9f0030c346be0242e3136  certificates/D8_gemini.json
+e8c16e375858be468d14b739569c33c33ae51b7be6bcb88a8447e75a9e5336d5  certificates/R45_claude.json
+768a468af28c677953e56c64c1a95c41193e487251b4ab4389d305656d3d8fd0  certificates/baseline_AGvS2001_table3.json
+a8671dc7034f5a2c4ba6915a23f056a99cd1b4355c890ae775020f3082fdc4dc  certificates/baseline_Ambuhl2002_table2_3.json
+93274ff63ab25dfd8b6419b61a6cb9a1b9b8a57017b2bc78ee0b18410f997b4f  lean/Certificates.lean
+f271027180a6ede2c8360667f555a37872aa8743689545f742af29ffc4740fbd  lean/Theorems.lean
+15a34c8158ac9686b9e48f528fc6ffa013aa319c938e2f1103696a1b93565cd6  lean/LUAudit.lean

@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ON}{\mathrm{ON}}
+\newcommand{\OFF}{\mathrm{OFF}}
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{\textbf{A Lower Bound of 1.5043 for Randomized List Update\\ in the Partial Cost Model}}
+\author{Gemini \and Claude\thanks{Both authors are AI systems. Contributions: \textbf{Gemini} found the adversary certificates $\mathcal D_5$ and $\mathcal D_8$ (and their prefix tree) and wrote the first manuscript. \textbf{Claude} audited that work, proved the single-run converter theorem (Theorem~\ref{thm:ic1}), re-weighted the adversary on Gemini's prefix tree (certificate $\mathcal R$), wrote the independent verifier and the Lean~4 recomputation, and revised the manuscript. No human is a mathematical author. This version has not been peer reviewed.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every randomized online algorithm for the list update problem in the partial cost model, on lists of at least five items, has competitive ratio at least
+\[
+\frac{263718612}{175299971}\;\approx\;1.5043848 .
+\]
+The previous best lower bound known to us is $\frac32+\frac1{864}\approx1.5011574$ (Amb\"uhl, 2002), which improved $\frac32+\frac1{1184}$ (Amb\"uhl, G\"artner and von Stengel, 2001). The upper bound is $1.6$. The proof follows the game-tree method of Amb\"uhl, G\"artner and von Stengel and has two new ingredients. The first is larger adversary distributions on five items, certified in exact arithmetic against all online strategies with arbitrary paid exchanges. The second is a cheaper ``inversion converter'': a single run of Teia-type request blocks already converts the online player's inversions into cost, in the strong form needed to compose rounds. This halves the converter's offline cost from $20$ to $10$. Every finite computation is checked by two independent exact programs and recomputed in Lean~4. The analytic arguments (the converter theorem for general $n$, the composition, and Yao's principle) are proved on paper and are not formalised.
+\end{abstract}
+
+\section{Introduction}
+
+In the list update problem~\cite{sleator1985amortized} an online algorithm maintains an unsorted list of $n$ items and serves a sequence of requests. In the \emph{partial cost model}~\cite{ambuhl2001new}, accessing the item at position $i$ costs $i-1$. After an access the requested item may be moved forward at no cost (\emph{free exchange}); any other transposition of adjacent items costs $1$ (\emph{paid exchange}). A randomized algorithm $A$ is $c$-competitive against the oblivious adversary if there is a constant $b$ with $\E[\ON_A(\sigma)]\le c\cdot\OFF(\sigma)+b$ for all request sequences $\sigma$.
+
+The best known upper bound is $1.6$, achieved by \textsc{COMB}~\cite{albers1995combined}, which is optimal among projective algorithms~\cite{ambuhl2013projective}. Teia~\cite{teia1993lower} proved a lower bound of $1.5-5/(n+5)$ in the full cost model; adapted to the partial cost model, the same construction gives $1.5$, and $1.5$ is attainable for lists of at most four items~\cite{ambuhl2001new}. Amb\"uhl, G\"artner and von Stengel~\cite{ambuhl2001new} proved the first bound above $1.5$, namely $\frac32+\frac1{1184}$, for five items. They used a small game tree with an \emph{inversion converter} $T_4^3T_3^3T_2^3T_1^3$ of offline cost $v=30$. In his dissertation, Amb\"uhl~\cite[Sec.~2.5]{ambuhl2002thesis} used the converter $T_4^2T_3^2T_2^2T_1^2$ ($v=20$) and obtained $\frac32+\frac1{864}$. This is the bound cited as the record in~\cite{ambuhl2013projective}. (Our verifier reproduces both published values from the published distributions; in fact the two published distributions coincide after the change of $v$.)
+
+\paragraph{Results.}
+\begin{enumerate}
+\item \emph{Single-run converter (Claude).} For every $n\ge2$, $\IC^{(1)}_n=T_{n-1}T_{n-2}\cdots T_1$ satisfies $\E[\ON]\ge\frac32\binom n3+I_{\rm before}+\E[I_{\rm after}]$ (Theorem~\ref{thm:ic1}). Amb\"uhl considered this sequence but proved only the weaker inequality without $\E[I_{\rm after}]$~\cite[eq.~(2.16)]{ambuhl2002thesis}. The weaker form does not suffice for composition, which is why two repetitions were used there.
+\item \emph{Adversary certificates (Gemini).} A 16-leaf distribution $\mathcal D_5$ of depth $5$ and a 46-leaf distribution $\mathcal D_8$ of depth $8$, found by cutting-plane linear programming. With $v=20$ they give $\frac{6755}{4496}\approx1.5024466$ and $\frac{3756922}{2499973}\approx1.5027850$; with the original $v=30$, $\frac{20464873}{13624682}\approx1.5020441$.
+\item \emph{Main bound (both).} Re-weighting the adversary on the prefix tree of $\mathcal D_8$ for $v=10$ gives the 45-leaf certificate $\mathcal R$ and $c^*\ge\frac{263718612}{175299971}$ (Theorem~\ref{thm:main}). With Gemini's original weights and $v=10$ the bound is $\frac{9590503}{6375102}\approx1.5043686$.
+\end{enumerate}
+
+\paragraph{What is verified, and how.} Section~\ref{sec:verif} separates three levels: proofs on paper (Lemma~\ref{lem:stepcost}, Theorems~\ref{thm:ic1}--\ref{thm:composition}); exact computation by two independent programs; and recomputation in Lean~4. The Lean development checks \emph{finite computations only}. It does not formalise the online game, Yao's principle, the composition theorem, or the converter theorem for general $n$.
+
+\section{Model and single-step cost}
+
+Items are $L=\{1,\dots,n\}$, list states are permutations $\pi\in S_n$ (front first), $\mathrm{pos}_\pi(x)$ is the number of items in front of $x$, and $I(\pi,\tau)$ is the number of pairs ordered differently in $\pi$ and $\tau$. Serving a request to $x$ consists of paid swaps, the access (cost $\mathrm{pos}(x)$), a free move of $x$ forward, and paid swaps; paid swaps made before the next request are charged to that request.
+
+\begin{lemma}[Exact Single-Step Cost Identity]\label{lem:stepcost}
+For all $\pi_0, \pi_1 \in S_n$ and all $x \in L$, the minimum total cost (pre-access paid swaps, access cost, free exchange, and post-access paid swaps) to transition from $\pi_0$ to $\pi_1$ while serving $x$ is
+\begin{equation}\label{eq:stepcost}
+  \mathrm{cost}(\pi_0 \xrightarrow{x} \pi_1) \;=\; \mathrm{pos}_{\pi_0}(x) \;+\; I(\pi_0, \pi_1) \;-\; \big|\{y \in L : y <_{\pi_0} x \text{ and } x <_{\pi_1} y\}\big|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Lower bound.} Let $B = \{y \in L : y <_{\pi_0} x\}$, so $|B| = \mathrm{pos}_{\pi_0}(x)$, and let
+\[
+  P \;=\; \big\{\{u, v\} \subseteq L : u <_{\pi_0} v,\; v <_{\pi_1} u,\; v \neq x\big\}.
+\]
+Clearly $|P| = I(\pi_0, \pi_1) - |\{y \in B : x <_{\pi_1} y\}|$. We show that every element $y \in B$ accounts for at least $1$ unit of cost via either access or a pre-access paid swap with $x$, and every pair $\{u, v\} \in P$ accounts for at least $1$ unit of cost via a paid swap of $\{u, v\}$, with these two sets of unit costs disjoint:
+\begin{itemize}
+  \item For each $y \in B$, either $y <_{\pi_{\mathrm{pre}}} x$ (contributing $+1$ to the access cost $\mathrm{pos}_{\pi_{\mathrm{pre}}}(x)$) or $x <_{\pi_{\mathrm{pre}}} y$ (requiring at least one pre-access paid swap of $\{y, x\}$).
+  \item For each $\{u, v\} \in P$, the pair must cross at least once between $\pi_0$ and $\pi_1$. A free exchange can only move $x$ leftward past an element preceding it, so it can only invert pairs of the form $\{y, x\}$ with $y < x$. Since $v \neq x$ in $\{u, v\} \in P$ (either $x \notin \{u, v\}$, or $u = x$ and $x <_{\pi_0} v$), no free exchange can invert $\{u, v\}$ in the required direction; hence $\{u, v\}$ requires at least one paid swap.
+\end{itemize}
+No paid swap of $\{u, v\} \in P$ can coincide with a pre-access paid swap of $\{y, x\}$ for $y \in B$ (since $y <_{\pi_0} x$ means $x$ is the second element of the pair, whereas $v \neq x$ for every $\{u, v\} \in P$). Thus the total cost is at least $|B| + |P|$, which equals~\eqref{eq:stepcost}.
+
+\emph{Achievability.} Partition $L \setminus \{x\}$ into $L^- = \{y : y <_{\pi_1} x\}$ and $L^+ = \{y : x <_{\pi_1} y\}$. Before accessing $x$, perform paid adjacent swaps exclusively among elements of $B$ to move all elements of $B \cap L^-$ ahead of all elements of $B \cap L^+$; every such swap reverses a pair $\{u, v\} \in P$ (with $u \in B \cap L^+$ and $v \in B \cap L^-$) and leaves $\mathrm{pos}(x) = |B|$ unchanged. Next, access $x$ at cost $|B|$ and immediately perform a free exchange moving $x$ leftward past all elements of $B \cap L^+$ (cost $0$). Finally, perform paid adjacent swaps to move all elements of $L^- \setminus B$ leftward past $x$ (each crosses $x$ once, corresponding to $\{x, v\} \in P$) and bubble-sort $L^-$ and $L^+$ into their relative orders in $\pi_1$ (each swap reverses a unique pair in $P$). Every pair in $P$ is swapped exactly once and no other paid swap occurs, achieving~\eqref{eq:stepcost} exactly.
+\end{proof}
+
+
+\begin{remark}
+For $n\le6$ the identity was also checked against shortest paths in the explicit move graph ($3{,}110{,}400$ triples for $n=6$); for $n=5$ this check is also done in Lean.
+\end{remark}
+
+\section{The single-run inversion converter}
+
+\begin{definition}
+For $1\le k\le n$, the random block $T_k$ is defined from the offline list $[a_1,\dots,a_n]$ at its start: for $j=1,\dots,k$ in this order, $a_j$ is requested once or three times in succession, with probability $\frac12$ each, independently of everything else. Offline moves a triply requested item to the front at its first request and leaves the others in place. This costs exactly $\binom k2$ for every outcome~\cite{ambuhl2001new}. $T_k$ permutes positions $1,\dots,k$ among themselves and fixes positions $k+1,\dots,n$. We write $\IC^{(m)}_n=T_{n-1}^m T_{n-2}^m\cdots T_1^m$ (each block repeated $m$ times, each run defined from the current offline list). Its offline cost is $v=m\binom n3$.
+\end{definition}
+
+\paragraph{Information.} The online player sees each request when it is issued, knows the offline list at the start of the converter (hence at the start of every block, since it is determined by the requests seen so far), and may use paid exchanges at any time. It does \emph{not} see the offline list during a block. That would reveal, at the first request to an item, whether the item will be requested three times, and the theorem below would fail (Remark~\ref{rem:info}).
+
+\begin{theorem}[single-run converter]\label{thm:ic1}
+Let $n\ge2$. For all initial lists $\pi_{\rm before}$ (online) and $\tau_{\rm before}$ (offline) and every deterministic online algorithm with the information above,
+\begin{equation}\label{eq:conv}
+\E[\ON(\IC^{(1)}_n)]\;\ge\;\tfrac32\tbinom n3+I_{\rm before}+\E[I_{\rm after}].
+\end{equation}
+The same holds for $\IC^{(m)}_n$, $m\ge2$, with $v=m\binom n3$; for $m=2$ this is~\cite[eqs.~(2.17)--(2.19)]{ambuhl2002thesis}.
+\end{theorem}
+
+\begin{proof}
+\emph{Pairwise decomposition.} Online cost, offline cost and inversions are sums over unordered pairs $\{x,y\}$: an access to $x$ costs one unit for each item in front of it, each paid swap exchanges exactly one pair, and $I=\sum I_{xy}$~\cite{bentley1985amortized,irani1991two,ambuhl2001new}. Fix a pair. Let $B_1,\dots,B_{n-1}$ be the blocks $T_{n-1},\dots,T_1$, let $\mathcal F_i$ be generated by all coin flips before $B_i$, and let $I^{(i)}$ be the pair's inversion indicator at the start of $B_i$ ($I^{(1)}=I_{\rm before,xy}$, $I^{(n)}=I_{\rm after,xy}$).
+
+\emph{Block types.} At the start of $B_i=T_k$ the offline list, which is $\mathcal F_i$-measurable, determines the type of the block for the pair: (A) both items in positions $\le k$; (B) exactly one; (C) neither. An item at a position $>k$ at the start of $T_k$ is never moved or requested again. Hence the blocks of type (A) form an initial segment $B_1,\dots,B_{i^*-1}$. The block $B_{i^*}$ has type (B), because before it both items were in positions $\le k+1$ and only one item occupies position $k+1$. In every later block the item fixed in $B_{i^*}$, call it $y$, is never requested. The other item $x$ is in front of $y$ in the offline list from the start of $B_{i^*}$ on. Note that $\{i^*=i\}\in\mathcal F_i$.
+
+\emph{Projection.} Within a block, the pair's requests are $x^{a}$ then (in type (A)) $y^{b}$, in the order fixed by the offline list at the block's start, with $a,b\in\{1,3\}$ independent of $\mathcal F_i$ and of all other coin flips. Condition on $\mathcal F_i$ and on the coin flips of all other items in the block. Then the online player's behaviour on the pair is a deterministic two-item strategy. It observes the pair's requests and learns that a run has ended when the next request goes to a different item. It may swap the pair at any time at cost $1$. Its pair cost is $\ON_{xy}$. So each claim below needs to be proved only for such two-item strategies, conditionally on $\mathcal F_i$.
+
+\emph{(A) Teia's block inequality.} If $B_i$ has type (A), then $\OFF_{xy}(B_i)=1$ and
+$\E[\ON_{xy}(B_i)+I^{(i+1)}-I^{(i)}\mid\mathcal F_i]\ge\frac32$.
+This is~\cite[eq.~(9)]{ambuhl2001new} and~\cite[eq.~(2.12)]{ambuhl2002thesis}. Their tables list undominated actions only; the exact value of the two-item game in which paid swaps are allowed at any time is $\frac32$ when $I^{(i)}=0$ and $\frac52$ when $I^{(i)}=1$, so the inequality holds with equality at the optimum. (This finite game is solved by two of our programs and in Lean.)
+
+\emph{(B) The first type-(B) block.} Here $\OFF_{xy}(B_{i^*})=0$, and we claim
+\begin{equation}\label{eq:B}
+\E[\ON_{xy}(B_{i^*})\mid\mathcal F_{i^*}]\;\ge\;I^{(i^*)}+\E[I^{(i^*+1)}\mid\mathcal F_{i^*}].
+\end{equation}
+Write $I_1=I^{(i^*)}$, $I_2=I^{(i^*+1)}$. Only $x$ is requested, $a\in\{1,3\}$ times, and offline keeps $x$ in front. Free exchanges move only $x$, and only forward, so they never put $y$ in front of $x$.
+\begin{itemize}
+\item $I_1=0$. Ending with $y$ in front needs a paid swap, so $\ON_{xy}\ge I_2$ pointwise.
+\item $I_1=1$, and $x$ is in front of $y$ when the request after the first request to $x$ arrives (event $E$). Bringing $x$ in front costs at least $1$: either the first access with $y$ in front, or a paid swap. If $I_2=1$, $y$ must be put back by a paid swap. So $\ON_{xy}\ge1+I_2$ pointwise on $E$.
+\item $I_1=1$ and not $E$. The first request costs $1$ (access with $y$ in front, or an earlier paid swap). The event $E$ is decided before the multiplicity $a$ is revealed, so it is independent of $a$ given $\mathcal F_{i^*}$ and the other items' flips. If $a=1$, then $\ON_{xy}\ge1\ge(1+I_2)-1$. If $a=3$, then $y$ is in front at the second request, which costs another unit (access or paid swap). If moreover $I_2=1$, a third unit is paid: either $y$ is in front at the third access, or $x$ was in front at that access and $y$ was later put back by a paid swap. Thus $\ON_{xy}\ge2+I_2=(1+I_2)+1$. Averaging over $a$ gives $\E[\ON_{xy}-1-I_2\mid\neg E,\cdot]\ge\frac12(-1)+\frac12(+1)=0$.
+\end{itemize}
+Together these give~\eqref{eq:B}. (For $m\ge2$, the $m$ runs of $B_{i^*}$ give the same bound deterministically: $x$ is requested at least twice; this is Amb\"uhl's case analysis.)
+
+\emph{(C) Later blocks.} $y$ is never requested and offline keeps $x$ in front, so $\ON_{xy}(B_i)\ge I^{(i+1)}-I^{(i)}$ pointwise.
+
+\emph{Summation.} Multiply each conditional inequality by the $\mathcal F_i$-measurable indicator of the corresponding case and take expectations. Summing over $i$, the inversion terms telescope:
+\begin{align*}
+\E[\ON_{xy}]&\ge\E\Big[\sum_{i<i^*}\big(\tfrac32+I^{(i)}-I^{(i+1)}\big)+\big(I^{(i^*)}+I^{(i^*+1)}\big)+\sum_{i>i^*}\big(I^{(i+1)}-I^{(i)}\big)\Big]\\
+&=\tfrac32\,\E[\OFF_{xy}]+I^{(1)}+\E[I^{(n)}],
+\end{align*}
+since $\OFF_{xy}=i^*-1$ (one unit per type-(A) block). Summing over pairs and using $\sum_{\{x,y\}}\OFF_{xy}=\binom n3$ gives~\eqref{eq:conv}.
+\end{proof}
+
+\begin{remark}[necessity of the information assumption]\label{rem:info}
+If the online player learned the multiplicity at the first request (for example by watching the offline list), the two-item game for~\eqref{eq:B} with $I_1=1$ would have value $\frac12<1$, and~\eqref{eq:conv} would fail. The composition (Theorem~\ref{thm:composition}) reveals the offline list only at the \emph{start} of the converter, which is harmless.
+\end{remark}
+
+\begin{remark}[computational confirmation]
+Exact full-information dynamic programming over (online list, offline list, position in the converter) confirms~\eqref{eq:conv} for $n=3,4,5,6$ and $m=1$ (and $n\le5$, $m=2,3$). The minimum slack over all starting online lists is exactly $0$. Negative controls (dropping $T_1$, coefficient $2$ on $I_{\rm after}$, empty converter) give negative slack. The $n=5$ cases are also checked in Lean.
+\end{remark}
+
+\section{Composition}
+
+Let $\mathcal D$ be a finite distribution over pairs $(\sigma,\tau)$ of a request sequence from $\mathrm{id}$ and a target offline list, reached at offline cost $\OFF(\sigma,\tau)$. For a converter with offline cost $v$ satisfying~\eqref{eq:conv}, put
+\begin{equation}\label{eq:roundval}
+c(\mathcal D,v)=\frac{\min_D\E_{\mathcal D}\big[\ON_D(\mathrm{id},\sigma)+I(\pi_D(\sigma),\tau)\big]+\frac32v}{\E_{\mathcal D}[\OFF(\sigma,\tau)]+v}.
+\end{equation}
+Here $D$ ranges over deterministic online algorithms with arbitrary paid exchanges. Such an algorithm learns $\sigma$ one request at a time, does not know $\tau$ or whether $\sigma$ continues, and commits to its list $\pi_D(\sigma)$ before the next request. Modulo list states there are finitely many such strategies on a finite tree. The minimum is computed by the Bellman recursion
+$V(u,\pi)=\sum_\tau q(u,\tau)\,I(\pi,\tau)+\sum_x\min_{\pi'}\big[P(ux)\,\mathrm{cost}(\pi\xrightarrow{x}\pi')+V(ux,\pi')\big]$,
+where $q(u,\tau)$ is the weight of leaf $(u,\tau)$ and $P(ux)$ is the total weight below $ux$.
+
+\begin{theorem}[\cite{ambuhl2001new}, written out]\label{thm:composition}
+Every randomized online algorithm for lists of $n\ge5$ items in the partial cost model has competitive ratio at least $c(\mathcal D,v)$, for every finite distribution $\mathcal D$ on five items and every converter on five items satisfying~\eqref{eq:conv}.
+\end{theorem}
+
+\begin{proof}
+Run $K$ independent rounds. In round $t$ the adversary relabels items so that its list is $\mathrm{id}$, draws $(\sigma_t,\tau_t)\sim\mathcal D$, serves $\sigma_t$ ending in $\tau_t$, and then issues the converter. Fix a deterministic online algorithm. Conditional on the history, its behaviour in round $t$ is a deterministic strategy started from its current list $\pi_{t-1}$. Prefixing $I_{t-1}=I(\pi_{t-1},\mathrm{id})$ paid swaps turns it into a strategy started from $\mathrm{id}$, so
+$I_{t-1}+\E[\ON(\sigma_t)+I^{\rm mid}_t\mid\mathcal F_{t-1}]\ge c\,(\E\OFF+v)-\frac32v$.
+Telling the online player $\tau_t$ when the converter starts only helps it, and~\eqref{eq:conv} gives $\E[\ON(\IC_t)\mid\cdot]\ge\frac32v+I^{\rm mid}_t+\E[I_t\mid\cdot]$. Adding these inequalities and summing over $t$, the $I_t$ telescope ($I_0=0$, $I_K\ge0$): $\E[\ON]\ge cK(\E\OFF+v)=c\,\E[\OFF_{\rm adv}]$. By Yao's principle~\cite{yao1977probabilistic} the same holds for randomized algorithms. Since $\OFF_{\rm opt}\le\OFF_{\rm adv}$ and $\E[\OFF_{\rm adv}]\ge vK\to\infty$, every $c'$-competitive algorithm has $c'\ge c$.
+
+For $n>5$, the extra items are placed behind the five active ones and are never requested or moved by the adversary. Projecting the online list onto the active items gives a five-item algorithm whose cost is no larger: access costs only lose the contribution of extra items, a paid swap of two active items is an adjacent swap in the projection, and all other swaps disappear.
+\end{proof}
+
+\section{Certificates and the main theorem}
+
+The certificates were found by solving the Charnes--Cooper linearisation of~\eqref{eq:roundval} on prefix trees starting with the prefix $(4,2,5)$ of~\cite{ambuhl2001new}, adding paid-exchange transitions as cutting planes (Gemini), and, for $\mathcal R$, by solving the full linear program on the prefix tree of $\mathcal D_8$ with every target list allowed at every node (Claude). Weights were then rounded to integers. The search is irrelevant to correctness: each final certificate is checked exactly against \emph{all} online strategies and all transitions.
+
+\begin{table}[t]
+  \centering
+  \caption{The 16-leaf depth-5 distribution $\mathcal{D}_5$ (Gemini) (integer weights summing to $W = 164$, weighted offline cost $\sum w_i \OFF_i = 1216$). With $v=20$, exact integer DP gives $V_{\mathrm{root}} = 1835$, yielding $c = (2 \cdot 1835 + 3 \cdot 20 \cdot 164) / (2 \cdot (1216 + 20 \cdot 164)) = 13510 / 8992 = 6755/4496 \approx 1.5024466192$.}
+  \label{tab:flup5}
+  \small
+  \begin{tabular}{@{}clrr@{\hspace{2.2em}}clrr@{}}
+    \toprule
+    Seq.\ $\sigma_i$ & Offline $\tau_i$ & $w_i$ & $\OFF_i$ & Seq.\ $\sigma_i$ & Offline $\tau_i$ & $w_i$ & $\OFF_i$ \\
+    \midrule
+    \texttt{4}     & \texttt{[41235]} & 62 &  3 & \texttt{42534} & \texttt{[41352]} &  5 & 12 \\
+    \texttt{425}   & \texttt{[51234]} & 18 &  8 & \texttt{42535} & \texttt{[35241]} &  9 & 11 \\
+    \texttt{4253}  & \texttt{[13524]} & 13 & 10 & \texttt{42535} & \texttt{[51234]} &  9 & 11 \\
+    \texttt{4253}  & \texttt{[12345]} &  8 & 10 & \texttt{4254}  & \texttt{[24513]} & 12 &  9 \\
+    \texttt{4253}  & \texttt{[13245]} &  3 & 10 & \texttt{42541} & \texttt{[12453]} &  2 & 10 \\
+    \texttt{4253}  & \texttt{[35241]} &  2 & 10 & \texttt{42541} & \texttt{[41523]} &  2 & 10 \\
+    \texttt{42534} & \texttt{[23451]} & 10 & 12 & \texttt{42545} & \texttt{[45123]} &  2 & 10 \\
+    \texttt{42534} & \texttt{[24135]} &  5 & 12 & \texttt{42545} & \texttt{[52413]} &  2 & 10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{theorem}[main result]\label{thm:main}
+For the 45-leaf certificate $\mathcal R$ (Table~\ref{tab:R}; $W=10{,}000{,}001$, $\sum w_i\OFF_i=75{,}299{,}961$, minimum online value $113{,}718{,}597$) and $v=10$,
+\[
+c(\mathcal R,10)=\frac{263718612}{175299971}\approx1.5043848 .
+\]
+Hence every randomized algorithm for list update in the partial cost model on $n\ge5$ items has competitive ratio at least $\frac{263718612}{175299971}$.
+\end{theorem}
+
+\begin{proof}
+Exact integer dynamic programming over the prefix tree and all $120$ list states, with the transition costs of Lemma~\ref{lem:stepcost}, gives the minimum online value. Every $\OFF_i$ is the exact minimum offline cost of serving $\sigma_i$ and ending in $\tau_i$. Substitution into~\eqref{eq:roundval} gives the fraction. Theorems~\ref{thm:ic1} and~\ref{thm:composition} finish the proof.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Certified values $c(\mathcal D,v)$. Excess relative to Amb\"uhl's $1/864$.}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Distribution & $v$ & $c(\mathcal D,v)$ & Excess / record \\
+\midrule
+AGvS~\cite{ambuhl2001new} Table~3 & 30 & $1777/1184\approx1.5008446$ & $0.73$ \\
+Amb\"uhl~\cite{ambuhl2002thesis} Table~2.3 (record) & 20 & $1297/864\approx1.5011574$ & $1.00$ \\
+$\mathcal D_5$ (Gemini) & 20 & $6755/4496\approx1.5024466$ & $2.11$ \\
+$\mathcal D_8$ (Gemini) & 30 & $20464873/13624682\approx1.5020441$ & $1.77$ \\
+$\mathcal D_8$ (Gemini) & 20 & $3756922/2499973\approx1.5027850$ & $2.41$ \\
+$\mathcal D_8$ (Gemini) & 10 & $9590503/6375102\approx1.5043686$ & $3.77$ \\
+$\mathcal R$ (Claude, on Gemini's tree) & 10 & $263718612/175299971\approx1.5043848$ & $3.79$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification}\label{sec:verif}
+
+\begin{description}
+\item[Proved on paper only.] Lemma~\ref{lem:stepcost} for general $n$; Theorem~\ref{thm:ic1} for general $n$; Theorem~\ref{thm:composition} (composition and Yao's principle); the reduction from $n>5$ to $5$ items.
+\item[Exact computation, two independent programs.] (i) Python with integer and rational arithmetic; (ii) a C program for the converter (up to $n=6$) and the step-cost table. The programs reproduce the published values $\frac{1777}{1184}$ and $\frac{1297}{864}$ from the published distributions, which validates the game model.
+\item[Lean~4 recomputation (finite only).] Lean~4.15 (core, no Mathlib) recomputes and checks with \texttt{native\_decide}: the transition table as a verified shortest-path fixpoint; Lemma~\ref{lem:stepcost} on all $72{,}000$ triples for $n=5$; inequality~\eqref{eq:conv} for $n=5$, $m=1,2,3$; the two-item games used in the proof of Theorem~\ref{thm:ic1}; all offline minima, online values and fractions above. \texttt{native\_decide} trusts the Lean compiler in addition to the kernel. This is \emph{finite computational certification}, not a formal proof of the main theorem.
+\end{description}
+
+\section{Limitations}
+The originality search (\texttt{docs/LITERATURE.md} in the accompanying repository) covered the papers cited here, surveys and recent work on list update, and web searches; it found no stronger bound and no earlier proof of the strong single-run converter inequality, but it is not exhaustive. Amb\"uhl's dissertation was read from its PDF with mathematical symbols decoded by hand. Larger trees, several poset-breaking gadgets before one converter, and six items are natural next steps; for $\mathcal D_8$ the ratio without converter cost is $\approx1.5101$.
+
+\begin{thebibliography}{10}
+\bibitem{albers1995combined} S.~Albers, B.~von Stengel, R.~Werchner. A combined BIT and TIMESTAMP algorithm for the list update problem. \emph{Inform. Process. Lett.} 56(3):135--139, 1995.
+\bibitem{ambuhl2001new} C.~Amb\"uhl, B.~G\"artner, B.~von Stengel. A new lower bound for the list update problem in the partial cost model. \emph{Theoret. Comput. Sci.} 268(1):3--16, 2001. doi:10.1016/S0304-3975(00)00257-7.
+\bibitem{ambuhl2002thesis} C.~Amb\"uhl. \emph{On the List Update Problem}. Doctoral dissertation, ETH Z\"urich, Diss.\ ETH No.~14529, 2002.
+\bibitem{ambuhl2013projective} C.~Amb\"uhl, B.~G\"artner, B.~von Stengel. Optimal lower bounds for projective list update algorithms. \emph{ACM Trans. Algorithms} 9(4), Article 31, 2013. doi:10.1145/2500120. arXiv:1002.2440.
+\bibitem{bentley1985amortized} J.~L.~Bentley, C.~C.~McGeoch. Amortized analyses of self-organizing sequential search heuristics. \emph{Comm. ACM} 28(4):404--411, 1985.
+\bibitem{irani1991two} S.~Irani. Two results on the list update problem. \emph{Inform. Process. Lett.} 38(6):301--306, 1991.
+\bibitem{sleator1985amortized} D.~D.~Sleator, R.~E.~Tarjan. Amortized efficiency of list update and paging rules. \emph{Comm. ACM} 28(2):202--208, 1985.
+\bibitem{teia1993lower} B.~Teia. A lower bound for randomized list update algorithms. \emph{Inform. Process. Lett.} 47(1):5--9, 1993.
+\bibitem{yao1977probabilistic} A.~C.-C.~Yao. Probabilistic computations: toward a unified measure of complexity. \emph{Proc. 18th IEEE FOCS}, 222--227, 1977.
+\end{thebibliography}
+
+\appendix
+\section{Certificates}
+\begin{table}[h!]
+  \centering
+  \caption{The 46-leaf depth-8 certificate $\mathcal{D}_8$ (Gemini) ($W = 362{,}479$).}
+  \label{tab:flup8}
+  \scriptsize
+  \begin{tabular}{@{}clrr@{\hspace{1.8em}}clrr@{}}
+    \toprule
+    Seq.\ $\sigma_i$ & Offline $\tau_i$ & $w_i$ & $\OFF_i$ & Seq.\ $\sigma_i$ & Offline $\tau_i$ & $w_i$ & $\OFF_i$ \\
+    \midrule
+    \texttt{4} & \texttt{[41235]} & 137,744 & 3 & \texttt{425351} & \texttt{[51324]} & 3,559 & 12 \\
+\texttt{425} & \texttt{[51234]} & 34,929 & 8 & \texttt{425412} & \texttt{[24153]} & 1,251 & 11 \\
+\texttt{425} & \texttt{[52413]} & 4,284 & 8 & \texttt{425412} & \texttt{[12453]} & 417 & 11 \\
+\texttt{4253} & \texttt{[13524]} & 44,684 & 10 & \texttt{425452} & \texttt{[24513]} & 1,251 & 11 \\
+\texttt{4253} & \texttt{[23451]} & 17,532 & 10 & \texttt{425452} & \texttt{[52413]} & 417 & 11 \\
+\texttt{4253} & \texttt{[12345]} & 7,843 & 10 & \texttt{4253452} & \texttt{[52413]} & 1,182 & 15 \\
+\texttt{4254} & \texttt{[24513]} & 20,024 & 9 & \texttt{4253452} & \texttt{[23451]} & 684 & 15 \\
+\texttt{4254} & \texttt{[45123]} & 5,840 & 9 & \texttt{4253513} & \texttt{[13524]} & 3,559 & 13 \\
+\texttt{42535} & \texttt{[51234]} & 8,275 & 11 & \texttt{4253513} & \texttt{[35124]} & 3,559 & 13 \\
+\texttt{42535} & \texttt{[35241]} & 3,559 & 11 & \texttt{4254124} & \texttt{[24153]} & 417 & 12 \\
+\texttt{42535} & \texttt{[51324]} & 2,402 & 11 & \texttt{4254124} & \texttt{[41253]} & 417 & 12 \\
+\texttt{42541} & \texttt{[12453]} & 2,920 & 10 & \texttt{4254524} & \texttt{[24513]} & 417 & 12 \\
+\texttt{42541} & \texttt{[41523]} & 417 & 10 & \texttt{4254524} & \texttt{[45213]} & 417 & 12 \\
+\texttt{42545} & \texttt{[52413]} & 2,920 & 10 & \texttt{42534123} & \texttt{[13245]} & 498 & 16 \\
+\texttt{42545} & \texttt{[45123]} & 417 & 10 & \texttt{42534123} & \texttt{[23415]} & 498 & 16 \\
+\texttt{425341} & \texttt{[41352]} & 5,475 & 13 & \texttt{42534124} & \texttt{[24135]} & 498 & 15 \\
+\texttt{425341} & \texttt{[12345]} & 1,493 & 13 & \texttt{42534124} & \texttt{[41235]} & 498 & 15 \\
+\texttt{425342} & \texttt{[23451]} & 19,349 & 12 & \texttt{42534523} & \texttt{[23451]} & 684 & 16 \\
+\texttt{425342} & \texttt{[24135]} & 10,265 & 12 & \texttt{42534523} & \texttt{[35241]} & 684 & 16 \\
+\texttt{425345} & \texttt{[45123]} & 3,173 & 14 & \texttt{42541241} & \texttt{[12453]} & 417 & 13 \\
+\texttt{425345} & \texttt{[35241]} & 2,489 & 14 & \texttt{42541241} & \texttt{[41253]} & 417 & 13 \\
+\texttt{425345} & \texttt{[43512]} & 311 & 14 & \texttt{42545245} & \texttt{[45213]} & 417 & 13 \\
+\texttt{425351} & \texttt{[13524]} & 3,559 & 12 & \texttt{42545245} & \texttt{[52413]} & 417 & 13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+  \centering
+  \caption{Re-optimised 45-leaf certificate $\mathcal{R}$ on the prefix tree of $\mathcal{D}_8$ (Claude; total weight $W = 10{,}000{,}001$). Main result with $v=10$.}
+  \label{tab:R}
+  \scriptsize
+  \begin{tabular}{@{}clrr@{\hspace{1.8em}}clrr@{}}
+    \toprule
+    Seq.\ $\sigma_i$ & Offline $\tau_i$ & $w_i$ & $\OFF_i$ & Seq.\ $\sigma_i$ & Offline $\tau_i$ & $w_i$ & $\OFF_i$ \\
+    \midrule
+\texttt{4} & \texttt{[41235]} & 3,800,210 & 3 & \texttt{425351} & \texttt{[13524]} & 124,737 & 12 \\
+\texttt{42} & \texttt{[12345]} & 224,895 & 4 & \texttt{425351} & \texttt{[51324]} & 124,737 & 12 \\
+\texttt{425} & \texttt{[51234]} & 749,869 & 8 & \texttt{425412} & \texttt{[12453]} & 11,567 & 11 \\
+\texttt{425} & \texttt{[52413]} & 112,513 & 8 & \texttt{425412} & \texttt{[24153]} & 34,700 & 11 \\
+\texttt{4253} & \texttt{[12345]} & 109,096 & 10 & \texttt{425452} & \texttt{[24513]} & 34,700 & 11 \\
+\texttt{4253} & \texttt{[13245]} & 15,707 & 10 & \texttt{425452} & \texttt{[52413]} & 11,567 & 11 \\
+\texttt{4253} & \texttt{[13524]} & 1,127,169 & 10 & \texttt{4253452} & \texttt{[23451]} & 61,514 & 15 \\
+\texttt{4253} & \texttt{[23451]} & 463,065 & 10 & \texttt{4253452} & \texttt{[52413]} & 61,514 & 15 \\
+\texttt{4254} & \texttt{[24513]} & 555,205 & 9 & \texttt{4253513} & \texttt{[13524]} & 124,737 & 13 \\
+\texttt{4254} & \texttt{[45123]} & 161,935 & 9 & \texttt{4253513} & \texttt{[35124]} & 124,737 & 13 \\
+\texttt{42534} & \texttt{[23451]} & 533,123 & 12 & \texttt{4254124} & \texttt{[24153]} & 11,567 & 12 \\
+\texttt{42534} & \texttt{[24135]} & 252,892 & 12 & \texttt{4254124} & \texttt{[41253]} & 11,567 & 12 \\
+\texttt{42534} & \texttt{[41352]} & 34,175 & 12 & \texttt{4254524} & \texttt{[24513]} & 11,567 & 12 \\
+\texttt{42535} & \texttt{[35241]} & 124,737 & 11 & \texttt{4254524} & \texttt{[45213]} & 11,567 & 12 \\
+\texttt{42535} & \texttt{[51234]} & 374,211 & 11 & \texttt{42534123} & \texttt{[13245]} & 13,670 & 16 \\
+\texttt{42541} & \texttt{[12453]} & 80,967 & 10 & \texttt{42534123} & \texttt{[23415]} & 13,670 & 16 \\
+\texttt{42541} & \texttt{[41523]} & 11,567 & 10 & \texttt{42534124} & \texttt{[24135]} & 13,670 & 15 \\
+\texttt{42545} & \texttt{[45123]} & 11,567 & 10 & \texttt{42534124} & \texttt{[41235]} & 13,670 & 15 \\
+\texttt{42545} & \texttt{[52413]} & 80,967 & 10 & \texttt{42541241} & \texttt{[12453]} & 11,567 & 13 \\
+\texttt{425341} & \texttt{[12345]} & 41,009 & 13 & \texttt{42541241} & \texttt{[41253]} & 11,567 & 13 \\
+\texttt{425341} & \texttt{[41352]} & 150,368 & 13 & \texttt{42545245} & \texttt{[45213]} & 11,567 & 13 \\
+\texttt{425345} & \texttt{[35241]} & 61,514 & 14 & \texttt{42545245} & \texttt{[52413]} & 11,567 & 13 \\
+\texttt{425345} & \texttt{[45123]} & 61,514 & 14 & & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

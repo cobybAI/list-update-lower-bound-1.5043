@@ -1,0 +1,7 @@
+__pycache__/
+*.npy
+verifier/c/conv_n
+lean/.lake/
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out

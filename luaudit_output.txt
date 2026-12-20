@@ -1,0 +1,20 @@
+✔ [8/10] Built Main
+✔ [9/10] Built Main:c.o
+✔ [10/10] Built luaudit
+Build completed successfully.
+rankOK = true
+costConverged = true
+formulaOK = true
+converter m=1 (v=10): (min scaled slack, all halvings exact) = (0, true)
+converter m=2 (v=20): (min scaled slack, all halvings exact) = (0, true)
+converter m=3 (v=30): (min scaled slack, all halvings exact) = (0, true)
+pair games (units 1/4): Teia = (6, 10), single-run phase 2 = (0, 4)
+D5: (M, sum w*OFF, W) = (1835, (1216, 164)); (2M+3vW, 2(SO+vW)) at v=30 (18430, 12272), v=20 (13510, 8992), v=10 (8590, 5712)
+D8: (M, sum w*OFF, W) = (4153318, (2750312, 362479)); (2M+3vW, 2(SO+vW)) at v=30 (40929746, 27249364), v=20 (30055376, 19999784), v=10 (19181006, 12750204)
+R45: (M, sum w*OFF, W) = (113718597, (75299961, 10000001)); (2M+3vW, 2(SO+vW)) at v=30 (1127437284, 750599982), v=20 (827437254, 550599962), v=10 (527437224, 350599942)
+AGvS2001: (M, sum w*OFF, W) = (109875480, (73032960, 10433280)); (2M+3vW, 2(SO+vW)) at v=30 (1158746160, 772062720), v=20 (845747760, 563397120), v=10 (532749360, 354731520)
+Ambuhl2002: (M, sum w*OFF, W) = (188814360, (125502720, 17928960)); (2M+3vW, 2(SO+vW)) at v=30 (1991235120, 1326743040), v=20 (1453366320, 968163840), v=10 (915497520, 609584640)
+
+real	0m59.768s
+user	0m59.466s
+sys	0m0.004s

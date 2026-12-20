@@ -1,0 +1,6 @@
+IC5^(1) with coefficient 2 on I_after (should be <0): (10, np.float64(-8.0))
+T4 T3 T2 only, no T1 (should be <0): (10, np.float64(-1.0))
+T4 T4 T3 T3 T2 T2 (no T1): (20, np.float64(-1.0))
+T4 T3 T2 T1 (IC^(1)): (10, np.float64(0.0))
+T4 only: (6, np.float64(-6.0))
+empty converter: (0, np.float64(-20.0))

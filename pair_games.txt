@@ -1,0 +1,10 @@
+Teia block T_k (both in top k), I_in=0: min E[ON + I_out] = 3/2;  needed 1.5*OFF + I_in = 3/2
+Teia block T_k (both in top k), I_in=1: min E[ON + I_out] = 5/2;  needed 1.5*OFF + I_in = 5/2
+Phase 2 with 1 run(s) of x, I_1=0: min E[ON - I_2] = 0  (need >= 0)
+Phase 2 with 1 run(s) of x, I_1=1: min E[ON - I_2] = 1  (need >= 1)
+Phase 2 with 2 run(s) of x, I_1=0: min E[ON - I_2] = 0  (need >= 0)
+Phase 2 with 2 run(s) of x, I_1=1: min E[ON - I_2] = 1  (need >= 1)
+Phase 2 with 3 run(s) of x, I_1=0: min E[ON - I_2] = 0  (need >= 0)
+Phase 2 with 3 run(s) of x, I_1=1: min E[ON - I_2] = 1  (need >= 1)
+CONTROL (clairvoyant multiplicity), single run, I_1=0: min E[ON - I_2] = 0  (theorem needs >= 0; failure expected for I_1=1)
+CONTROL (clairvoyant multiplicity), single run, I_1=1: min E[ON - I_2] = 1/2  (theorem needs >= 1; failure expected for I_1=1)

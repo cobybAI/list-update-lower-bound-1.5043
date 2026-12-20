@@ -1,0 +1,111 @@
+3 triples 108 mismatches 0
+4 triples 2304 mismatches 0
+5 triples 72000 mismatches 0
+n=3 m=1 v=1:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=3 m=2 v=2:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=3 m=3 v=3:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=4 m=1 v=4:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=4 m=2 v=8:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=4 m=3 v=12:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=5 m=1 v=10:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4, 5));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=5 m=2 v=20:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4, 5));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+n=5 m=3 v=30:  min[E(ON - I_after) - I_before] - 1.5v = 0.0 (at pi_before=(1, 2, 3, 4, 5));  AGvS(10) slack min[E(ON + I_after) - I_before] - 1.5v = 0.0
+IC5^(1) with coefficient 2 on I_after (should be <0): (10, np.float64(-8.0))
+T4 T3 T2 only, no T1 (should be <0): (10, np.float64(-1.0))
+T4 T4 T3 T3 T2 T2 (no T1): (20, np.float64(-1.0))
+T4 T3 T2 T1 (IC^(1)): (10, np.float64(0.0))
+T4 only: (6, np.float64(-6.0))
+empty converter: (0, np.float64(-20.0))
+Teia block T_k (both in top k), I_in=0: min E[ON + I_out] = 3/2;  needed 1.5*OFF + I_in = 3/2
+Teia block T_k (both in top k), I_in=1: min E[ON + I_out] = 5/2;  needed 1.5*OFF + I_in = 5/2
+Phase 2 with 1 run(s) of x, I_1=0: min E[ON - I_2] = 0  (need >= 0)
+Phase 2 with 1 run(s) of x, I_1=1: min E[ON - I_2] = 1  (need >= 1)
+Phase 2 with 2 run(s) of x, I_1=0: min E[ON - I_2] = 0  (need >= 0)
+Phase 2 with 2 run(s) of x, I_1=1: min E[ON - I_2] = 1  (need >= 1)
+Phase 2 with 3 run(s) of x, I_1=0: min E[ON - I_2] = 0  (need >= 0)
+Phase 2 with 3 run(s) of x, I_1=1: min E[ON - I_2] = 1  (need >= 1)
+CONTROL (clairvoyant multiplicity), single run, I_1=0: min E[ON - I_2] = 0  (theorem needs >= 0; failure expected for I_1=1)
+CONTROL (clairvoyant multiplicity), single run, I_1=1: min E[ON - I_2] = 1/2  (theorem needs >= 1; failure expected for I_1=1)
+== D5_gemini.json | Gemini (Dec 2026)
+[16-leaf depth-5 certificate D5] leaves=16 W=164 sum w*OFF=1216 M=min_D sum w(ON+I)=1835  M/SO=1.509046
+   v=30: c = 9215/6136 = 1.5017926988   excess over 3/2 = 1.793e-03
+   v=20: c = 6755/4496 = 1.5024466192   excess over 3/2 = 2.447e-03
+   v=10: c = 4295/2856 = 1.5038515406   excess over 3/2 = 3.852e-03
+   v= 0: c = 1835/1216 = 1.5090460526   excess over 3/2 = 9.046e-03
+== D8_gemini.json | Gemini (Dec 2026)
+[46-leaf depth-8 certificate D8] leaves=46 W=362479 sum w*OFF=2750312 M=min_D sum w(ON+I)=4153318  M/SO=1.510126
+   v=30: c = 20464873/13624682 = 1.5020440844   excess over 3/2 = 2.044e-03
+   v=20: c = 3756922/2499973 = 1.5027850301   excess over 3/2 = 2.785e-03
+   v=10: c = 9590503/6375102 = 1.5043685576   excess over 3/2 = 4.369e-03
+   v= 0: c = 2076659/1375156 = 1.5101261239   excess over 3/2 = 1.013e-02
+== R45_claude.json | Claude (Dec 2026): LP re-weighting on the prefix tree of Gemini's D8
+[45-leaf certificate R (main result with v=10)] leaves=45 W=10000001 sum w*OFF=75299961 M=min_D sum w(ON+I)=113718597  M/SO=1.510208
+   v=30: c = 187906214/125099997 = 1.5020481096   excess over 3/2 = 2.048e-03
+   v=20: c = 413718627/275299981 = 1.5027920652   excess over 3/2 = 2.792e-03
+   v=10: c = 263718612/175299971 = 1.5043848011   excess over 3/2 = 4.385e-03
+   v= 0: c = 37906199/25099987 = 1.5102079137   excess over 3/2 = 1.021e-02
+published OFF values that differ from exact offline minima: []
+== baseline_AGvS2001_table3.json | Ambuhl, Gartner, von Stengel, TCS 268(1) 2001, Table 3
+[published baseline, value 3/2+1/1184] leaves=8 W=10433280 sum w*OFF=73032960 M=min_D sum w(ON+I)=109875480  M/SO=1.504464
+   v=30: c = 1777/1184 = 1.5008445946   excess over 3/2 = 8.446e-04
+   v=20: c = 1297/864 = 1.5011574074   excess over 3/2 = 1.157e-03
+   v=10: c = 817/544 = 1.5018382353   excess over 3/2 = 1.838e-03
+   v= 0: c = 337/224 = 1.5044642857   excess over 3/2 = 4.464e-03
+published OFF values that differ from exact offline minima: []
+== baseline_Ambuhl2002_table2_3.json | Ambuhl, Diss. ETH 14529 (2002), Table 2.3 (math glyphs decoded from the PDF by the auditor)
+[published baseline, value 3/2+1/864] leaves=9 W=17928960 sum w*OFF=125502720 M=min_D sum w(ON+I)=188814360  M/SO=1.504464
+   v=30: c = 1777/1184 = 1.5008445946   excess over 3/2 = 8.446e-04
+   v=20: c = 1297/864 = 1.5011574074   excess over 3/2 = 1.157e-03
+   v=10: c = 817/544 = 1.5018382353   excess over 3/2 = 1.838e-03
+   v= 0: c = 337/224 = 1.5044642857   excess over 3/2 = 4.464e-03
+3 1 (1, Fraction(0, 1))
+3 2 (2, Fraction(0, 1))
+3 3 (3, Fraction(0, 1))
+4 1 (4, Fraction(0, 1))
+4 2 (8, Fraction(0, 1))
+4 3 (12, Fraction(0, 1))
+wrote lean/Certificates.lean
+n=3: step-cost Dijkstra vs closed form: 0 mismatches over 108 triples
+n=3 m=1 v=1: min over 6 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^3 (argmin list #0), halvings exact=1
+n=4: step-cost Dijkstra vs closed form: 0 mismatches over 2304 triples
+n=4 m=1 v=4: min over 24 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^6 (argmin list #0), halvings exact=1
+n=5: step-cost Dijkstra vs closed form: 0 mismatches over 72000 triples
+n=5 m=1 v=10: min over 120 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^10 (argmin list #0), halvings exact=1
+n=5: step-cost Dijkstra vs closed form: 0 mismatches over 72000 triples
+n=5 m=2 v=20: min over 120 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^20 (argmin list #0), halvings exact=1
+n=5: step-cost Dijkstra vs closed form: 0 mismatches over 72000 triples
+n=5 m=3 v=30: min over 120 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^30 (argmin list #0), halvings exact=1
+n=6: step-cost Dijkstra vs closed form: 0 mismatches over 3110400 triples
+n=6 m=1 v=20: min over 720 starting lists of 2*(E[ON-I_after]-I_before)-3v = 0/2^15 (argmin list #0), halvings exact=1
+LP value on prefix tree of D8_gemini.json (26 nodes), v=10: 1.5043848534; support 45
+[rounded S=1000] leaves=45 W=991 sum w*OFF=7420 M=min_D sum w(ON+I)=11193  M/SO=1.508491
+   v=30: c = 27894/18575 = 1.5016958277   excess over 3/2 = 1.696e-03
+   v=20: c = 13641/9080 = 1.5023127753   excess over 3/2 = 2.313e-03
+   v=10: c = 13029/8665 = 1.5036353145   excess over 3/2 = 3.635e-03
+   v= 0: c = 1599/1060 = 1.5084905660   excess over 3/2 = 8.491e-03
+[rounded S=10000] leaves=45 W=10010 sum w*OFF=75427 M=min_D sum w(ON+I)=113894  M/SO=1.509990
+   v=30: c = 51304/34157 = 1.5020054454   excess over 3/2 = 2.005e-03
+   v=20: c = 37654/25057 = 1.5027337670   excess over 3/2 = 2.734e-03
+   v=10: c = 24004/15957 = 1.5042927869   excess over 3/2 = 4.293e-03
+   v= 0: c = 10354/6857 = 1.5099897915   excess over 3/2 = 9.990e-03
+[rounded S=100000] leaves=45 W=100004 sum w*OFF=753048 M=min_D sum w(ON+I)=1137242  M/SO=1.510185
+   v=30: c = 2818711/1876584 = 1.5020436069   excess over 3/2 = 2.044e-03
+   v=20: c = 2068681/1376564 = 1.5027859220   excess over 3/2 = 2.786e-03
+   v=10: c = 1318651/876544 = 1.5043751369   excess over 3/2 = 4.375e-03
+   v= 0: c = 568621/376524 = 1.5101852737   excess over 3/2 = 1.019e-02
+[rounded S=1000000] leaves=45 W=1000004 sum w*OFF=7530040 M=min_D sum w(ON+I)=11371914  M/SO=1.510206
+   v=30: c = 28186047/18765080 = 1.5020477930   excess over 3/2 = 2.048e-03
+   v=20: c = 20686017/13765060 = 1.5027916333   excess over 3/2 = 2.792e-03
+   v=10: c = 4395329/2921680 = 1.5043841215   excess over 3/2 = 4.384e-03
+   v= 0: c = 5685957/3765020 = 1.5102063203   excess over 3/2 = 1.021e-02
+[rounded S=10000000] leaves=45 W=10000001 sum w*OFF=75299961 M=min_D sum w(ON+I)=113718597  M/SO=1.510208
+   v=30: c = 187906214/125099997 = 1.5020481096   excess over 3/2 = 2.048e-03
+   v=20: c = 413718627/275299981 = 1.5027920652   excess over 3/2 = 2.792e-03
+   v=10: c = 263718612/175299971 = 1.5043848011   excess over 3/2 = 4.385e-03
+   v= 0: c = 37906199/25099987 = 1.5102079137   excess over 3/2 = 1.021e-02
+BEST exact: 263718612/175299971 1.504384801067651 leaves 45
+re-derived LP certificate identical to certificates/R45_claude.json: True
+
+real	5m27.215s
+user	5m27.421s
+sys	0m0.620s

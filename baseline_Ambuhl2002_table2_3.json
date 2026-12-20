@@ -1,0 +1,157 @@
+{
+ "source": "Ambuhl, Diss. ETH 14529 (2002), Table 2.3 (math glyphs decoded from the PDF by the auditor)",
+ "description": "published baseline, value 3/2+1/864",
+ "probability_denominator": 1728,
+ "objective": "expected ratio E[(ON+I+1.5v)/(OFF+v)]",
+ "v": 20,
+ "leaves": [
+  {
+   "sequence": [
+    4
+   ],
+   "target": [
+    4,
+    1,
+    2,
+    3,
+    5
+   ],
+   "probability_numerator": 552,
+   "published_OFF": 3
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5
+   ],
+   "target": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "probability_numerator": 168,
+   "published_OFF": 8
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5
+   ],
+   "target": [
+    5,
+    2,
+    1,
+    3,
+    4
+   ],
+   "probability_numerator": 56,
+   "published_OFF": 8
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    3
+   ],
+   "target": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "probability_numerator": 360,
+   "published_OFF": 10
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    3
+   ],
+   "target": [
+    1,
+    3,
+    5,
+    2,
+    4
+   ],
+   "probability_numerator": 60,
+   "published_OFF": 10
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    3
+   ],
+   "target": [
+    3,
+    5,
+    2,
+    4,
+    1
+   ],
+   "probability_numerator": 300,
+   "published_OFF": 10
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    4
+   ],
+   "target": [
+    2,
+    4,
+    1,
+    3,
+    5
+   ],
+   "probability_numerator": 29,
+   "published_OFF": 9
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    4
+   ],
+   "target": [
+    2,
+    4,
+    5,
+    1,
+    3
+   ],
+   "probability_numerator": 145,
+   "published_OFF": 9
+  },
+  {
+   "sequence": [
+    4,
+    2,
+    5,
+    4
+   ],
+   "target": [
+    4,
+    5,
+    1,
+    2,
+    3
+   ],
+   "probability_numerator": 58,
+   "published_OFF": 9
+  }
+ ]
+}

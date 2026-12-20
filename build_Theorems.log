@@ -1,0 +1,12 @@
+✔ [2/9] Built LUAudit
+✔ [3/9] Built LUAudit:c.o
+✔ [4/9] Built LUAudit:dynlib
+✔ [5/9] Built Certificates
+✔ [6/9] Built Certificates:c.o
+✔ [7/9] Built Certificates:dynlib
+✔ [8/9] Built Theorems
+Build completed successfully.
+
+real	1m7.189s
+user	1m6.490s
+sys	0m0.365s

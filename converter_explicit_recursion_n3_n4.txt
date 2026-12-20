@@ -1,0 +1,6 @@
+3 1 (1, Fraction(0, 1))
+3 2 (2, Fraction(0, 1))
+3 3 (3, Fraction(0, 1))
+4 1 (4, Fraction(0, 1))
+4 2 (8, Fraction(0, 1))
+4 3 (12, Fraction(0, 1))
